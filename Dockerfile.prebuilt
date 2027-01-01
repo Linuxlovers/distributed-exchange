@@ -1,0 +1,16 @@
+﻿# exchange 预编译镜像：宿主机交叉编译的 Linux 二进制直接打包
+# （避免在 docker 内重复 Go 构建；CGO_ENABLED=0 GOOS=linux go build -o bin-linux/…）
+# 用法：docker build -t exchange:local -f deploy/Dockerfile.prebuilt .
+FROM debian:bookworm-slim
+RUN apt-get update && apt-get install -y ca-certificates && rm -rf /var/lib/apt/lists/*
+COPY bin-linux/ /usr/local/bin/
+RUN chmod +x /usr/local/bin/*
+WORKDIR /srv
+COPY docs/openapi.json /srv/docs/openapi.json
+# 容器化部署配置（Docker/WSL2 慢盘 raft 参数；compose 经 EXCHANGE_CONFIG 指向）
+COPY configs/exchange.docker.yml /srv/configs/exchange.docker.yml
+# dragonboat soft 调参（WORKDIR=/srv 即进程 CWD）：接收队列 1024→8192 + 流连接 4→8 + 收发缓冲 2MB→4MB——
+# 冻结恢复追帧洪峰（500+ LocalTick/批）打满 1024 槽会丢复制消息
+# （"dropped an incoming message"），quorum 等待尾巴被放大
+COPY deploy/dragonboat-soft-settings.json /srv/dragonboat-soft-settings.json
+ENTRYPOINT ["/usr/local/bin/exchange"]

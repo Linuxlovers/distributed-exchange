@@ -1,0 +1,1196 @@
+--- 15:52:57 ---
+--- 15:52:59 ---
+[ops:9091] go_gc_duration_seconds_sum 5.3965e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 4.038656e+07
+process_cpu_seconds_total 0.08
+[ops:9092] go_gc_duration_seconds_sum 4.2426e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 4.8521216e+07
+process_cpu_seconds_total 0.08
+[ops:9093] go_gc_duration_seconds_sum 4.1596e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 4.0296448e+07
+process_cpu_seconds_total 0.09
+[ops:9094] go_gc_duration_seconds_sum 0.000107799
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 6.8329472e+07
+process_cpu_seconds_total 0.12
+[ops:9095] go_gc_duration_seconds_sum 8.5093e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 8.6016e+07
+process_cpu_seconds_total 0.13
+[ops:9096] go_gc_duration_seconds_sum 8.0083e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 6.8272128e+07
+process_cpu_seconds_total 0.13
+--- 15:53:02 ---
+[ops:9091] go_gc_duration_seconds_sum 5.3965e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 4.1222144e+07
+process_cpu_seconds_total 0.13
+[ops:9092] go_gc_duration_seconds_sum 4.2426e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 4.9446912e+07
+process_cpu_seconds_total 0.14
+[ops:9093] go_gc_duration_seconds_sum 4.1596e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 4.1058304e+07
+process_cpu_seconds_total 0.13
+[ops:9094] go_gc_duration_seconds_sum 0.000107799
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 6.9197824e+07
+process_cpu_seconds_total 0.19
+[ops:9095] go_gc_duration_seconds_sum 8.5093e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 8.7228416e+07
+process_cpu_seconds_total 0.22
+[ops:9096] go_gc_duration_seconds_sum 8.0083e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 6.9107712e+07
+process_cpu_seconds_total 0.19
+--- 15:53:04 ---
+[ops:9091] go_gc_duration_seconds_sum 5.3965e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 4.1910272e+07
+process_cpu_seconds_total 0.18
+[ops:9092] go_gc_duration_seconds_sum 4.2426e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 5.0364416e+07
+process_cpu_seconds_total 0.19
+[ops:9093] go_gc_duration_seconds_sum 4.1596e-05
+go_gc_duration_seconds_count 1
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 4.1549824e+07
+process_cpu_seconds_total 0.19
+[ops:9094] go_gc_duration_seconds_sum 0.000107799
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 7.020544e+07
+process_cpu_seconds_total 0.25
+[ops:9095] go_gc_duration_seconds_sum 8.5093e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 8.8547328e+07
+process_cpu_seconds_total 0.31
+[ops:9096] go_gc_duration_seconds_sum 8.0083e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 7.0017024e+07
+process_cpu_seconds_total 0.26
+--- 15:53:06 ---
+[ops:9091] go_gc_duration_seconds_sum 0.00021576
+go_gc_duration_seconds_count 3
+go_goroutines 1267
+go_memstats_heap_inuse_bytes 1.65289984e+08
+process_cpu_seconds_total 1.33
+[ops:9092] go_gc_duration_seconds_sum 0.000146307
+go_gc_duration_seconds_count 3
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 6.5585152e+07
+process_cpu_seconds_total 1.07
+[ops:9093] go_gc_duration_seconds_sum 0.000134756
+go_gc_duration_seconds_count 3
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 6.7493888e+07
+process_cpu_seconds_total 0.73
+[ops:9094] go_gc_duration_seconds_sum 0.000107799
+go_gc_duration_seconds_count 2
+go_goroutines 1278
+go_memstats_heap_inuse_bytes 7.1712768e+07
+process_cpu_seconds_total 0.32
+[ops:9095] go_gc_duration_seconds_sum 8.5093e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 8.9694208e+07
+process_cpu_seconds_total 0.4
+[ops:9096] go_gc_duration_seconds_sum 8.0083e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 7.0852608e+07
+process_cpu_seconds_total 0.33
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.000341607
+go_gc_duration_seconds_count 2
+go_goroutines 24023
+go_memstats_heap_inuse_bytes 1.5659008e+08
+process_cpu_seconds_total 1.11
+--- 15:53:08 ---
+[ops:9091] go_gc_duration_seconds_sum 0.000351365
+go_gc_duration_seconds_count 5
+go_goroutines 1267
+go_memstats_heap_inuse_bytes 1.6674816e+08
+process_cpu_seconds_total 3.05
+[ops:9092] go_gc_duration_seconds_sum 0.000193742
+go_gc_duration_seconds_count 4
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.25935616e+08
+process_cpu_seconds_total 2.37
+[ops:9093] go_gc_duration_seconds_sum 0.00020185
+go_gc_duration_seconds_count 4
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.4905344e+08
+process_cpu_seconds_total 1.47
+[ops:9094] go_gc_duration_seconds_sum 0.000107799
+go_gc_duration_seconds_count 2
+go_goroutines 1280
+go_memstats_heap_inuse_bytes 1.73654016e+08
+process_cpu_seconds_total 0.82
+[ops:9095] go_gc_duration_seconds_sum 8.5093e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 1.59776768e+08
+process_cpu_seconds_total 0.78
+[ops:9096] go_gc_duration_seconds_sum 8.0083e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 1.3774848e+08
+process_cpu_seconds_total 0.57
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.000395573
+go_gc_duration_seconds_count 3
+go_goroutines 24031
+go_memstats_heap_inuse_bytes 1.7108992e+08
+process_cpu_seconds_total 2.64
+--- 15:53:10 ---
+[ops:9091] go_gc_duration_seconds_sum 0.000434108
+go_gc_duration_seconds_count 6
+go_goroutines 1267
+go_memstats_heap_inuse_bytes 1.796096e+08
+process_cpu_seconds_total 4.11
+[ops:9092] go_gc_duration_seconds_sum 0.000193742
+go_gc_duration_seconds_count 4
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.75070976e+08
+process_cpu_seconds_total 3.11
+[ops:9093] go_gc_duration_seconds_sum 0.000258386
+go_gc_duration_seconds_count 5
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.21585664e+08
+process_cpu_seconds_total 1.95
+[ops:9094] go_gc_duration_seconds_sum 0.000152135
+go_gc_duration_seconds_count 3
+go_goroutines 1280
+go_memstats_heap_inuse_bytes 1.71737088e+08
+process_cpu_seconds_total 1.97
+[ops:9095] go_gc_duration_seconds_sum 0.000140349
+go_gc_duration_seconds_count 3
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 1.13197056e+08
+process_cpu_seconds_total 1.64
+[ops:9096] go_gc_duration_seconds_sum 8.0083e-05
+go_gc_duration_seconds_count 2
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 2.92511744e+08
+process_cpu_seconds_total 1.06
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.000395573
+go_gc_duration_seconds_count 3
+go_goroutines 24031
+go_memstats_heap_inuse_bytes 2.69164544e+08
+process_cpu_seconds_total 3.6
+--- 15:53:12 ---
+[ops:9091] go_gc_duration_seconds_sum 0.000492493
+go_gc_duration_seconds_count 7
+go_goroutines 1269
+go_memstats_heap_inuse_bytes 1.83902208e+08
+process_cpu_seconds_total 5.16
+[ops:9092] go_gc_duration_seconds_sum 0.000239347
+go_gc_duration_seconds_count 5
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.13696512e+08
+process_cpu_seconds_total 3.89
+[ops:9093] go_gc_duration_seconds_sum 0.00031997
+go_gc_duration_seconds_count 6
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 8.2845696e+07
+process_cpu_seconds_total 2.44
+[ops:9094] go_gc_duration_seconds_sum 0.000232398
+go_gc_duration_seconds_count 4
+go_goroutines 1280
+go_memstats_heap_inuse_bytes 1.22617856e+08
+process_cpu_seconds_total 3.11
+[ops:9095] go_gc_duration_seconds_sum 0.000140349
+go_gc_duration_seconds_count 3
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 2.57343488e+08
+process_cpu_seconds_total 2.48
+[ops:9096] go_gc_duration_seconds_sum 0.000121308
+go_gc_duration_seconds_count 3
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 2.04955648e+08
+process_cpu_seconds_total 1.61
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.000553518
+go_gc_duration_seconds_count 4
+go_goroutines 24031
+go_memstats_heap_inuse_bytes 1.24051456e+08
+process_cpu_seconds_total 5.1
+--- 15:53:14 ---
+[ops:9091] go_gc_duration_seconds_sum 0.000572986
+go_gc_duration_seconds_count 8
+go_goroutines 1267
+go_memstats_heap_inuse_bytes 1.68894464e+08
+process_cpu_seconds_total 6.25
+[ops:9092] go_gc_duration_seconds_sum 0.000287462
+go_gc_duration_seconds_count 6
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.51330816e+08
+process_cpu_seconds_total 4.7
+[ops:9093] go_gc_duration_seconds_sum 0.00031997
+go_gc_duration_seconds_count 6
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.26107392e+08
+process_cpu_seconds_total 2.88
+[ops:9094] go_gc_duration_seconds_sum 0.000232398
+go_gc_duration_seconds_count 4
+go_goroutines 1278
+go_memstats_heap_inuse_bytes 3.25361664e+08
+process_cpu_seconds_total 4.19
+[ops:9095] go_gc_duration_seconds_sum 0.000140349
+go_gc_duration_seconds_count 3
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 4.17521664e+08
+process_cpu_seconds_total 3.3
+[ops:9096] go_gc_duration_seconds_sum 0.000121308
+go_gc_duration_seconds_count 3
+go_goroutines 1274
+go_memstats_heap_inuse_bytes 3.5651584e+08
+process_cpu_seconds_total 2.14
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.000553518
+go_gc_duration_seconds_count 4
+go_goroutines 24031
+go_memstats_heap_inuse_bytes 2.19774976e+08
+process_cpu_seconds_total 6.08
+--- 15:53:16 ---
+[ops:9091] go_gc_duration_seconds_sum 0.00064291
+go_gc_duration_seconds_count 9
+go_goroutines 1269
+go_memstats_heap_inuse_bytes 1.37945088e+08
+process_cpu_seconds_total 7.34
+[ops:9092] go_gc_duration_seconds_sum 0.000287462
+go_gc_duration_seconds_count 6
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.93208064e+08
+process_cpu_seconds_total 5.45
+[ops:9093] go_gc_duration_seconds_sum 0.000374985
+go_gc_duration_seconds_count 7
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.57802496e+08
+process_cpu_seconds_total 3.38
+[ops:9094] go_gc_duration_seconds_sum 0.000340277
+go_gc_duration_seconds_count 5
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 2.45407744e+08
+process_cpu_seconds_total 5.34
+[ops:9095] go_gc_duration_seconds_sum 0.000204724
+go_gc_duration_seconds_count 4
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 2.54861312e+08
+process_cpu_seconds_total 4.17
+[ops:9096] go_gc_duration_seconds_sum 0.000172983
+go_gc_duration_seconds_count 4
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 2.34708992e+08
+process_cpu_seconds_total 2.66
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.000553518
+go_gc_duration_seconds_count 4
+go_goroutines 24032
+go_memstats_heap_inuse_bytes 3.13868288e+08
+process_cpu_seconds_total 7.05
+--- 15:53:18 ---
+[ops:9091] go_gc_duration_seconds_sum 0.00064291
+go_gc_duration_seconds_count 9
+go_goroutines 1267
+go_memstats_heap_inuse_bytes 3.1358976e+08
+process_cpu_seconds_total 8.54
+[ops:9092] go_gc_duration_seconds_sum 0.000330058
+go_gc_duration_seconds_count 7
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.50798336e+08
+process_cpu_seconds_total 6.11
+[ops:9093] go_gc_duration_seconds_sum 0.000374985
+go_gc_duration_seconds_count 7
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.52018688e+08
+process_cpu_seconds_total 3.74
+[ops:9094] go_gc_duration_seconds_sum 0.000920494
+go_gc_duration_seconds_count 7
+go_goroutines 1355
+go_memstats_heap_inuse_bytes 6.50919936e+08
+process_cpu_seconds_total 10.29
+[ops:9095] go_gc_duration_seconds_sum 0.000467649
+go_gc_duration_seconds_count 5
+go_goroutines 1280
+go_memstats_heap_inuse_bytes 4.06454272e+08
+process_cpu_seconds_total 6.53
+[ops:9096] go_gc_duration_seconds_sum 0.000288722
+go_gc_duration_seconds_count 5
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 3.99597568e+08
+process_cpu_seconds_total 4.07
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.001027703
+go_gc_duration_seconds_count 6
+go_goroutines 28160
+go_memstats_heap_inuse_bytes 6.37304832e+08
+process_cpu_seconds_total 12.37
+--- 15:53:20 ---
+[ops:9091] go_gc_duration_seconds_sum 0.000725262
+go_gc_duration_seconds_count 10
+go_goroutines 1275
+go_memstats_heap_inuse_bytes 3.05840128e+08
+process_cpu_seconds_total 11.12
+[ops:9092] go_gc_duration_seconds_sum 0.000330058
+go_gc_duration_seconds_count 7
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.85073664e+08
+process_cpu_seconds_total 7.42
+[ops:9093] go_gc_duration_seconds_sum 0.000374985
+go_gc_duration_seconds_count 7
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.66002432e+08
+process_cpu_seconds_total 4.32
+[ops:9094] go_gc_duration_seconds_sum 0.002806948
+go_gc_duration_seconds_count 12
+go_goroutines 1369
+go_memstats_heap_inuse_bytes 9.22451968e+08
+process_cpu_seconds_total 28.39
+[ops:9095] go_gc_duration_seconds_sum 0.001012086
+go_gc_duration_seconds_count 7
+go_goroutines 1282
+go_memstats_heap_inuse_bytes 7.90257664e+08
+process_cpu_seconds_total 13.81
+[ops:9096] go_gc_duration_seconds_sum 0.001021194
+go_gc_duration_seconds_count 7
+go_goroutines 1276
+go_memstats_heap_inuse_bytes 8.7359488e+08
+process_cpu_seconds_total 8.5
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.002087034
+go_gc_duration_seconds_count 11
+go_goroutines 28161
+go_memstats_heap_inuse_bytes 9.07026432e+08
+process_cpu_seconds_total 28.33
+--- 15:53:22 ---
+[ops:9091] go_gc_duration_seconds_sum 0.000882497
+go_gc_duration_seconds_count 11
+go_goroutines 1271
+go_memstats_heap_inuse_bytes 2.72449536e+08
+process_cpu_seconds_total 13.94
+[ops:9092] go_gc_duration_seconds_sum 0.000330058
+go_gc_duration_seconds_count 7
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.34070016e+08
+process_cpu_seconds_total 8.96
+[ops:9093] go_gc_duration_seconds_sum 0.000374985
+go_gc_duration_seconds_count 7
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.82165248e+08
+process_cpu_seconds_total 4.99
+[ops:9094] go_gc_duration_seconds_sum 0.003734602
+go_gc_duration_seconds_count 15
+go_goroutines 1326
+go_memstats_heap_inuse_bytes 1.510776832e+09
+process_cpu_seconds_total 46.61
+[ops:9095] go_gc_duration_seconds_sum 0.001510197
+go_gc_duration_seconds_count 9
+go_goroutines 1283
+go_memstats_heap_inuse_bytes 6.84269568e+08
+process_cpu_seconds_total 21.8
+[ops:9096] go_gc_duration_seconds_sum 0.001489369
+go_gc_duration_seconds_count 9
+go_goroutines 1276
+go_memstats_heap_inuse_bytes 7.72603904e+08
+process_cpu_seconds_total 13.55
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.003048623
+go_gc_duration_seconds_count 14
+go_goroutines 28160
+go_memstats_heap_inuse_bytes 1.285758976e+09
+process_cpu_seconds_total 43.89
+--- 15:53:24 ---
+[ops:9091] go_gc_duration_seconds_sum 0.00096253
+go_gc_duration_seconds_count 12
+go_goroutines 1270
+go_memstats_heap_inuse_bytes 2.25009664e+08
+process_cpu_seconds_total 17.04
+[ops:9092] go_gc_duration_seconds_sum 0.000330058
+go_gc_duration_seconds_count 7
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.84647424e+08
+process_cpu_seconds_total 10.74
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 7.5390976e+07
+process_cpu_seconds_total 5.81
+[ops:9094] go_gc_duration_seconds_sum 0.004507019
+go_gc_duration_seconds_count 18
+go_goroutines 1537
+go_memstats_heap_inuse_bytes 1.512677376e+09
+process_cpu_seconds_total 66.5
+[ops:9095] go_gc_duration_seconds_sum 0.001775982
+go_gc_duration_seconds_count 10
+go_goroutines 1282
+go_memstats_heap_inuse_bytes 1.114103808e+09
+process_cpu_seconds_total 31.05
+[ops:9096] go_gc_duration_seconds_sum 0.001606869
+go_gc_duration_seconds_count 10
+go_goroutines 1275
+go_memstats_heap_inuse_bytes 1.101750272e+09
+process_cpu_seconds_total 19.4
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.003550328
+go_gc_duration_seconds_count 17
+go_goroutines 28159
+go_memstats_heap_inuse_bytes 8.80623616e+08
+process_cpu_seconds_total 60.51
+--- 15:53:26 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001009005
+go_gc_duration_seconds_count 13
+go_goroutines 1272
+go_memstats_heap_inuse_bytes 1.87523072e+08
+process_cpu_seconds_total 20.41
+[ops:9092] go_gc_duration_seconds_sum 0.000330058
+go_gc_duration_seconds_count 7
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 3.38731008e+08
+process_cpu_seconds_total 12.69
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 8.92928e+07
+process_cpu_seconds_total 6.63
+[ops:9094] go_gc_duration_seconds_sum 0.005491927
+go_gc_duration_seconds_count 21
+go_goroutines 1442
+go_memstats_heap_inuse_bytes 1.748238336e+09
+process_cpu_seconds_total 88.2
+[ops:9095] go_gc_duration_seconds_sum 0.001998872
+go_gc_duration_seconds_count 11
+go_goroutines 1282
+go_memstats_heap_inuse_bytes 1.299013632e+09
+process_cpu_seconds_total 41.07
+[ops:9096] go_gc_duration_seconds_sum 0.001717759
+go_gc_duration_seconds_count 11
+go_goroutines 1277
+go_memstats_heap_inuse_bytes 1.207353344e+09
+process_cpu_seconds_total 25.68
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.00396218
+go_gc_duration_seconds_count 19
+go_goroutines 28162
+go_memstats_heap_inuse_bytes 1.908047872e+09
+process_cpu_seconds_total 78.13
+--- 15:53:29 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001208536
+go_gc_duration_seconds_count 14
+go_goroutines 1270
+go_memstats_heap_inuse_bytes 1.50659072e+08
+process_cpu_seconds_total 23.4
+[ops:9092] go_gc_duration_seconds_sum 0.000380284
+go_gc_duration_seconds_count 8
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.16301824e+08
+process_cpu_seconds_total 14.45
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.04800256e+08
+process_cpu_seconds_total 7.36
+[ops:9094] go_gc_duration_seconds_sum 0.006026247
+go_gc_duration_seconds_count 23
+go_goroutines 1308
+go_memstats_heap_inuse_bytes 1.492402176e+09
+process_cpu_seconds_total 108.89
+[ops:9095] go_gc_duration_seconds_sum 0.002370426
+go_gc_duration_seconds_count 12
+go_goroutines 1283
+go_memstats_heap_inuse_bytes 1.695596544e+09
+process_cpu_seconds_total 50.52
+[ops:9096] go_gc_duration_seconds_sum 0.00181328
+go_gc_duration_seconds_count 12
+go_goroutines 1276
+go_memstats_heap_inuse_bytes 1.494278144e+09
+process_cpu_seconds_total 31.84
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.004146203
+go_gc_duration_seconds_count 20
+go_goroutines 28161
+go_memstats_heap_inuse_bytes 2.30797312e+09
+process_cpu_seconds_total 93.58
+--- 15:53:31 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001337793
+go_gc_duration_seconds_count 15
+go_goroutines 1272
+go_memstats_heap_inuse_bytes 1.27950848e+08
+process_cpu_seconds_total 26.63
+[ops:9092] go_gc_duration_seconds_sum 0.000380284
+go_gc_duration_seconds_count 8
+go_goroutines 1266
+go_memstats_heap_inuse_bytes 1.67804928e+08
+process_cpu_seconds_total 16.31
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.2148736e+08
+process_cpu_seconds_total 8.16
+[ops:9094] go_gc_duration_seconds_sum 0.006605522
+go_gc_duration_seconds_count 25
+go_goroutines 1364
+go_memstats_heap_inuse_bytes 2.61943296e+09
+process_cpu_seconds_total 131.11
+[ops:9095] go_gc_duration_seconds_sum 0.00255223
+go_gc_duration_seconds_count 13
+go_goroutines 1283
+go_memstats_heap_inuse_bytes 1.399980032e+09
+process_cpu_seconds_total 60.44
+[ops:9096] go_gc_duration_seconds_sum 0.001966765
+go_gc_duration_seconds_count 13
+go_goroutines 1276
+go_memstats_heap_inuse_bytes 1.619542016e+09
+process_cpu_seconds_total 38.21
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.00460131
+go_gc_duration_seconds_count 22
+go_goroutines 28160
+go_memstats_heap_inuse_bytes 1.741717504e+09
+process_cpu_seconds_total 112.14
+--- 15:53:33 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001337793
+go_gc_duration_seconds_count 15
+go_goroutines 1272
+go_memstats_heap_inuse_bytes 3.21486848e+08
+process_cpu_seconds_total 29.38
+[ops:9092] go_gc_duration_seconds_sum 0.000380284
+go_gc_duration_seconds_count 8
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.12180992e+08
+process_cpu_seconds_total 17.93
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1263
+go_memstats_heap_inuse_bytes 1.35897088e+08
+process_cpu_seconds_total 8.85
+[ops:9094] go_gc_duration_seconds_sum 0.006892464
+go_gc_duration_seconds_count 26
+go_goroutines 1380
+go_memstats_heap_inuse_bytes 3.14089472e+09
+process_cpu_seconds_total 150.26
+[ops:9095] go_gc_duration_seconds_sum 0.002718264
+go_gc_duration_seconds_count 14
+go_goroutines 1283
+go_memstats_heap_inuse_bytes 1.472708608e+09
+process_cpu_seconds_total 69.63
+[ops:9096] go_gc_duration_seconds_sum 0.001966765
+go_gc_duration_seconds_count 13
+go_goroutines 1277
+go_memstats_heap_inuse_bytes 2.548727808e+09
+process_cpu_seconds_total 43.77
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.00481401
+go_gc_duration_seconds_count 23
+go_goroutines 28160
+go_memstats_heap_inuse_bytes 2.308096e+09
+process_cpu_seconds_total 127.14
+--- 15:53:35 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001507457
+go_gc_duration_seconds_count 16
+go_goroutines 1271
+go_memstats_heap_inuse_bytes 2.79666688e+08
+process_cpu_seconds_total 32.63
+[ops:9092] go_gc_duration_seconds_sum 0.000380284
+go_gc_duration_seconds_count 8
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.63110656e+08
+process_cpu_seconds_total 19.76
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.52264704e+08
+process_cpu_seconds_total 9.64
+[ops:9094] go_gc_duration_seconds_sum 0.00769842
+go_gc_duration_seconds_count 28
+go_goroutines 1802
+go_memstats_heap_inuse_bytes 2.315411456e+09
+process_cpu_seconds_total 173.15
+[ops:9095] go_gc_duration_seconds_sum 0.002718264
+go_gc_duration_seconds_count 14
+go_goroutines 1282
+go_memstats_heap_inuse_bytes 3.095855104e+09
+process_cpu_seconds_total 79.3
+[ops:9096] go_gc_duration_seconds_sum 0.00212832
+go_gc_duration_seconds_count 14
+go_goroutines 1276
+go_memstats_heap_inuse_bytes 1.906065408e+09
+process_cpu_seconds_total 50.53
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.005155928
+go_gc_duration_seconds_count 24
+go_goroutines 28159
+go_memstats_heap_inuse_bytes 3.058491392e+09
+process_cpu_seconds_total 144.18
+--- 15:53:37 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001637025
+go_gc_duration_seconds_count 17
+go_goroutines 1270
+go_memstats_heap_inuse_bytes 1.95944448e+08
+process_cpu_seconds_total 35.43
+[ops:9092] go_gc_duration_seconds_sum 0.000380284
+go_gc_duration_seconds_count 8
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 3.06593792e+08
+process_cpu_seconds_total 21.34
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.66600704e+08
+process_cpu_seconds_total 10.31
+[ops:9094] go_gc_duration_seconds_sum 0.008081863
+go_gc_duration_seconds_count 29
+go_goroutines 1336
+go_memstats_heap_inuse_bytes 3.3980416e+09
+process_cpu_seconds_total 192.32
+[ops:9095] go_gc_duration_seconds_sum 0.002837393
+go_gc_duration_seconds_count 15
+go_goroutines 1282
+go_memstats_heap_inuse_bytes 2.710339584e+09
+process_cpu_seconds_total 88.75
+[ops:9096] go_gc_duration_seconds_sum 0.002407434
+go_gc_duration_seconds_count 15
+go_goroutines 1278
+go_memstats_heap_inuse_bytes 1.427357696e+09
+process_cpu_seconds_total 56.93
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.005393925
+go_gc_duration_seconds_count 25
+go_goroutines 28159
+go_memstats_heap_inuse_bytes 3.26762496e+09
+process_cpu_seconds_total 160
+--- 15:53:39 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001760453
+go_gc_duration_seconds_count 18
+go_goroutines 1270
+go_memstats_heap_inuse_bytes 1.29163264e+08
+process_cpu_seconds_total 38.07
+[ops:9092] go_gc_duration_seconds_sum 0.000464496
+go_gc_duration_seconds_count 9
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 8.9243648e+07
+process_cpu_seconds_total 22.9
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.85311232e+08
+process_cpu_seconds_total 10.95
+[ops:9094] go_gc_duration_seconds_sum 0.008531721
+go_gc_duration_seconds_count 31
+go_goroutines 1379
+go_memstats_heap_inuse_bytes 2.085036032e+09
+process_cpu_seconds_total 212.05
+[ops:9095] go_gc_duration_seconds_sum 0.003000448
+go_gc_duration_seconds_count 16
+go_goroutines 1283
+go_memstats_heap_inuse_bytes 2.118459392e+09
+process_cpu_seconds_total 98.02
+[ops:9096] go_gc_duration_seconds_sum 0.002407434
+go_gc_duration_seconds_count 15
+go_goroutines 1276
+go_memstats_heap_inuse_bytes 3.203588096e+09
+process_cpu_seconds_total 62.29
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.005633313
+go_gc_duration_seconds_count 26
+go_goroutines 28151
+go_memstats_heap_inuse_bytes 2.843123712e+09
+process_cpu_seconds_total 175.07
+--- 15:53:41 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001760453
+go_gc_duration_seconds_count 18
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 3.60218624e+08
+process_cpu_seconds_total 41.38
+[ops:9092] go_gc_duration_seconds_sum 0.000464496
+go_gc_duration_seconds_count 9
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.28425984e+08
+process_cpu_seconds_total 24.82
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.02743808e+08
+process_cpu_seconds_total 11.76
+[ops:9094] go_gc_duration_seconds_sum 0.00885949
+go_gc_duration_seconds_count 32
+go_goroutines 1446
+go_memstats_heap_inuse_bytes 3.094618112e+09
+process_cpu_seconds_total 234.39
+[ops:9095] go_gc_duration_seconds_sum 0.003000448
+go_gc_duration_seconds_count 16
+go_goroutines 1283
+go_memstats_heap_inuse_bytes 3.501432832e+09
+process_cpu_seconds_total 107.79
+[ops:9096] go_gc_duration_seconds_sum 0.002728485
+go_gc_duration_seconds_count 16
+go_goroutines 1277
+go_memstats_heap_inuse_bytes 2.150981632e+09
+process_cpu_seconds_total 69.31
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.005911716
+go_gc_duration_seconds_count 27
+go_goroutines 28160
+go_memstats_heap_inuse_bytes 2.836062208e+09
+process_cpu_seconds_total 193.64
+--- 15:53:43 ---
+[ops:9091] go_gc_duration_seconds_sum 0.001982912
+go_gc_duration_seconds_count 19
+go_goroutines 1271
+go_memstats_heap_inuse_bytes 2.64667136e+08
+process_cpu_seconds_total 43.92
+[ops:9092] go_gc_duration_seconds_sum 0.000464496
+go_gc_duration_seconds_count 9
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.67272448e+08
+process_cpu_seconds_total 26.26
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.15465984e+08
+process_cpu_seconds_total 12.38
+[ops:9094] go_gc_duration_seconds_sum 0.009195549
+go_gc_duration_seconds_count 33
+go_goroutines 1471
+go_memstats_heap_inuse_bytes 3.572686848e+09
+process_cpu_seconds_total 253.12
+[ops:9095] go_gc_duration_seconds_sum 0.003902863
+go_gc_duration_seconds_count 17
+go_goroutines 1282
+go_memstats_heap_inuse_bytes 2.928238592e+09
+process_cpu_seconds_total 117
+[ops:9096] go_gc_duration_seconds_sum 0.014098167
+go_gc_duration_seconds_count 17
+go_goroutines 1276
+go_memstats_heap_inuse_bytes 1.77184768e+09
+process_cpu_seconds_total 75.84
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.005911716
+go_gc_duration_seconds_count 27
+go_goroutines 28161
+go_memstats_heap_inuse_bytes 5.245190144e+09
+process_cpu_seconds_total 205.66
+--- 15:53:45 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002096602
+go_gc_duration_seconds_count 20
+go_goroutines 1269
+go_memstats_heap_inuse_bytes 2.38198784e+08
+process_cpu_seconds_total 47.25
+[ops:9092] go_gc_duration_seconds_sum 0.000464496
+go_gc_duration_seconds_count 9
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.18587136e+08
+process_cpu_seconds_total 28.13
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.32112128e+08
+process_cpu_seconds_total 13.18
+[ops:9094] go_gc_duration_seconds_sum 0.00960189
+go_gc_duration_seconds_count 34
+go_goroutines 1463
+go_memstats_heap_inuse_bytes 3.979411456e+09
+process_cpu_seconds_total 275.48
+[ops:9095] go_gc_duration_seconds_sum 0.00425017
+go_gc_duration_seconds_count 18
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 1.497325568e+09
+process_cpu_seconds_total 127.83
+[ops:9096] go_gc_duration_seconds_sum 0.014098167
+go_gc_duration_seconds_count 17
+go_goroutines 1274
+go_memstats_heap_inuse_bytes 2.926419968e+09
+process_cpu_seconds_total 81.85
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.006128146
+go_gc_duration_seconds_count 28
+go_goroutines 28160
+go_memstats_heap_inuse_bytes 4.744896512e+09
+process_cpu_seconds_total 224.46
+--- 15:53:47 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002170675
+go_gc_duration_seconds_count 21
+go_goroutines 1268
+go_memstats_heap_inuse_bytes 1.1804672e+08
+process_cpu_seconds_total 49.27
+[ops:9092] go_gc_duration_seconds_sum 0.000464496
+go_gc_duration_seconds_count 9
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.48455168e+08
+process_cpu_seconds_total 29.26
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.41901568e+08
+process_cpu_seconds_total 13.69
+[ops:9094] go_gc_duration_seconds_sum 0.010008841
+go_gc_duration_seconds_count 35
+go_goroutines 1442
+go_memstats_heap_inuse_bytes 3.954958336e+09
+process_cpu_seconds_total 290.46
+[ops:9095] go_gc_duration_seconds_sum 0.00425017
+go_gc_duration_seconds_count 18
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 3.455287296e+09
+process_cpu_seconds_total 134.53
+[ops:9096] go_gc_duration_seconds_sum 0.014098167
+go_gc_duration_seconds_count 17
+go_goroutines 1274
+go_memstats_heap_inuse_bytes 4.858781696e+09
+process_cpu_seconds_total 86.52
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.006322188
+go_gc_duration_seconds_count 29
+go_goroutines 28159
+go_memstats_heap_inuse_bytes 6.443114496e+09
+process_cpu_seconds_total 236.62
+--- 15:53:49 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002170675
+go_gc_duration_seconds_count 21
+go_goroutines 1268
+go_memstats_heap_inuse_bytes 3.42392832e+08
+process_cpu_seconds_total 52.61
+[ops:9092] go_gc_duration_seconds_sum 0.000464496
+go_gc_duration_seconds_count 9
+go_goroutines 1266
+go_memstats_heap_inuse_bytes 3.01514752e+08
+process_cpu_seconds_total 31.2
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.59219456e+08
+process_cpu_seconds_total 14.52
+[ops:9094] go_gc_duration_seconds_sum 0.010538632
+go_gc_duration_seconds_count 36
+go_goroutines 1444
+go_memstats_heap_inuse_bytes 3.902660608e+09
+process_cpu_seconds_total 313.58
+[ops:9095] go_gc_duration_seconds_sum 0.004386008
+go_gc_duration_seconds_count 19
+go_goroutines 1280
+go_memstats_heap_inuse_bytes 1.739177984e+09
+process_cpu_seconds_total 145.76
+[ops:9096] go_gc_duration_seconds_sum 0.014232705
+go_gc_duration_seconds_count 18
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 2.546466816e+09
+process_cpu_seconds_total 94.12
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.006322188
+go_gc_duration_seconds_count 29
+go_goroutines 28141
+go_memstats_heap_inuse_bytes 5.75320064e+09
+process_cpu_seconds_total 253.32
+--- 15:53:51 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002263586
+go_gc_duration_seconds_count 22
+go_goroutines 1269
+go_memstats_heap_inuse_bytes 2.10731008e+08
+process_cpu_seconds_total 54.64
+[ops:9092] go_gc_duration_seconds_sum 0.000464496
+go_gc_duration_seconds_count 9
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 3.31931648e+08
+process_cpu_seconds_total 32.37
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.69246464e+08
+process_cpu_seconds_total 15.03
+[ops:9094] go_gc_duration_seconds_sum 0.010689098
+go_gc_duration_seconds_count 37
+go_goroutines 1414
+go_memstats_heap_inuse_bytes 3.259301888e+09
+process_cpu_seconds_total 328.58
+[ops:9095] go_gc_duration_seconds_sum 0.004386008
+go_gc_duration_seconds_count 19
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 3.703201792e+09
+process_cpu_seconds_total 152.5
+[ops:9096] go_gc_duration_seconds_sum 0.014232705
+go_gc_duration_seconds_count 18
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 4.396228608e+09
+process_cpu_seconds_total 98.7
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.00641401
+go_gc_duration_seconds_count 30
+go_goroutines 28159
+go_memstats_heap_inuse_bytes 3.151118336e+09
+process_cpu_seconds_total 265.98
+--- 15:53:54 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002355137
+go_gc_duration_seconds_count 23
+go_goroutines 1267
+go_memstats_heap_inuse_bytes 1.7522688e+08
+process_cpu_seconds_total 57.94
+[ops:9092] go_gc_duration_seconds_sum 0.000543468
+go_gc_duration_seconds_count 10
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.0756096e+08
+process_cpu_seconds_total 34.29
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.85417472e+08
+process_cpu_seconds_total 15.82
+[ops:9094] go_gc_duration_seconds_sum 0.011226638
+go_gc_duration_seconds_count 38
+go_goroutines 1438
+go_memstats_heap_inuse_bytes 3.289776128e+09
+process_cpu_seconds_total 350.89
+[ops:9095] go_gc_duration_seconds_sum 0.004533084
+go_gc_duration_seconds_count 20
+go_goroutines 1280
+go_memstats_heap_inuse_bytes 2.076393472e+09
+process_cpu_seconds_total 163.76
+[ops:9096] go_gc_duration_seconds_sum 0.01438307
+go_gc_duration_seconds_count 19
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 2.154708992e+09
+process_cpu_seconds_total 106.46
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.00641401
+go_gc_duration_seconds_count 30
+go_goroutines 28160
+go_memstats_heap_inuse_bytes 6.207561728e+09
+process_cpu_seconds_total 281.47
+--- 15:53:56 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002355137
+go_gc_duration_seconds_count 23
+go_goroutines 1267
+go_memstats_heap_inuse_bytes 2.97336832e+08
+process_cpu_seconds_total 59.71
+[ops:9092] go_gc_duration_seconds_sum 0.000543468
+go_gc_duration_seconds_count 10
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.30629632e+08
+process_cpu_seconds_total 35.32
+[ops:9093] go_gc_duration_seconds_sum 0.000440689
+go_gc_duration_seconds_count 8
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 2.9396992e+08
+process_cpu_seconds_total 16.29
+[ops:9094] go_gc_duration_seconds_sum 0.011533449
+go_gc_duration_seconds_count 39
+go_goroutines 1406
+go_memstats_heap_inuse_bytes 2.356150272e+09
+process_cpu_seconds_total 364.93
+[ops:9095] go_gc_duration_seconds_sum 0.004533084
+go_gc_duration_seconds_count 20
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 4.0513536e+09
+process_cpu_seconds_total 170.01
+[ops:9096] go_gc_duration_seconds_sum 0.01438307
+go_gc_duration_seconds_count 19
+go_goroutines 1274
+go_memstats_heap_inuse_bytes 4.04373504e+09
+process_cpu_seconds_total 110.88
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.006705853
+go_gc_duration_seconds_count 31
+go_goroutines 28095
+go_memstats_heap_inuse_bytes 3.3497088e+09
+process_cpu_seconds_total 293
+--- 15:53:58 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002516182
+go_gc_duration_seconds_count 24
+go_goroutines 1268
+go_memstats_heap_inuse_bytes 2.64839168e+08
+process_cpu_seconds_total 63.04
+[ops:9092] go_gc_duration_seconds_sum 0.000543468
+go_gc_duration_seconds_count 10
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 1.81714944e+08
+process_cpu_seconds_total 37.21
+[ops:9093] go_gc_duration_seconds_sum 0.000496413
+go_gc_duration_seconds_count 9
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 7.4285056e+07
+process_cpu_seconds_total 17.15
+[ops:9094] go_gc_duration_seconds_sum 0.011533449
+go_gc_duration_seconds_count 39
+go_goroutines 1401
+go_memstats_heap_inuse_bytes 6.226944e+09
+process_cpu_seconds_total 385.32
+[ops:9095] go_gc_duration_seconds_sum 0.004735245
+go_gc_duration_seconds_count 21
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 2.089009152e+09
+process_cpu_seconds_total 181.65
+[ops:9096] go_gc_duration_seconds_sum 0.014614228
+go_gc_duration_seconds_count 20
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 1.884536832e+09
+process_cpu_seconds_total 118.74
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.006705853
+go_gc_duration_seconds_count 31
+go_goroutines 28161
+go_memstats_heap_inuse_bytes 6.536044544e+09
+process_cpu_seconds_total 309.02
+--- 15:54:00 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002621712
+go_gc_duration_seconds_count 25
+go_goroutines 1268
+go_memstats_heap_inuse_bytes 1.4802944e+08
+process_cpu_seconds_total 65.22
+[ops:9092] go_gc_duration_seconds_sum 0.000543468
+go_gc_duration_seconds_count 10
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.13417984e+08
+process_cpu_seconds_total 38.44
+[ops:9093] go_gc_duration_seconds_sum 0.000496413
+go_gc_duration_seconds_count 9
+go_goroutines 1263
+go_memstats_heap_inuse_bytes 8.036352e+07
+process_cpu_seconds_total 17.71
+[ops:9094] go_gc_duration_seconds_sum 0.011891235
+go_gc_duration_seconds_count 40
+go_goroutines 1532
+go_memstats_heap_inuse_bytes 5.500264448e+09
+process_cpu_seconds_total 402.6
+[ops:9095] go_gc_duration_seconds_sum 0.004735245
+go_gc_duration_seconds_count 21
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 4.358094848e+09
+process_cpu_seconds_total 189.08
+[ops:9096] go_gc_duration_seconds_sum 0.014614228
+go_gc_duration_seconds_count 20
+go_goroutines 1274
+go_memstats_heap_inuse_bytes 3.968589824e+09
+process_cpu_seconds_total 123.89
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.006954329
+go_gc_duration_seconds_count 32
+go_goroutines 28160
+go_memstats_heap_inuse_bytes 3.169492992e+09
+process_cpu_seconds_total 322.74
+--- 15:54:02 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002621712
+go_gc_duration_seconds_count 25
+go_goroutines 1271
+go_memstats_heap_inuse_bytes 3.18619648e+08
+process_cpu_seconds_total 67.7
+[ops:9092] go_gc_duration_seconds_sum 0.000543468
+go_gc_duration_seconds_count 10
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.51092992e+08
+process_cpu_seconds_total 39.89
+[ops:9093] go_gc_duration_seconds_sum 0.000496413
+go_gc_duration_seconds_count 9
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 9.2749824e+07
+process_cpu_seconds_total 18.33
+[ops:9094] go_gc_duration_seconds_sum 0.012456891
+go_gc_duration_seconds_count 41
+go_goroutines 1383
+go_memstats_heap_inuse_bytes 6.606290944e+09
+process_cpu_seconds_total 420.52
+[ops:9095] go_gc_duration_seconds_sum 0.004735245
+go_gc_duration_seconds_count 21
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 5.389213696e+09
+process_cpu_seconds_total 196.66
+[ops:9096] go_gc_duration_seconds_sum 0.014614228
+go_gc_duration_seconds_count 20
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 4.891435008e+09
+process_cpu_seconds_total 128.7
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.006954329
+go_gc_duration_seconds_count 32
+go_goroutines 28159
+go_memstats_heap_inuse_bytes 5.440544768e+09
+process_cpu_seconds_total 334.7
+--- 15:54:04 ---
+[ops:9091] go_gc_duration_seconds_sum 0.002784617
+go_gc_duration_seconds_count 26
+go_goroutines 1264
+go_memstats_heap_inuse_bytes 1.53919488e+08
+process_cpu_seconds_total 69.17
+[ops:9092] go_gc_duration_seconds_sum 0.000543468
+go_gc_duration_seconds_count 10
+go_goroutines 1265
+go_memstats_heap_inuse_bytes 2.72564224e+08
+process_cpu_seconds_total 40.74
+[ops:9093] go_gc_duration_seconds_sum 0.000496413
+go_gc_duration_seconds_count 9
+go_goroutines 1262
+go_memstats_heap_inuse_bytes 1.00040704e+08
+process_cpu_seconds_total 18.7
+[ops:9094] go_gc_duration_seconds_sum 0.012456891
+go_gc_duration_seconds_count 41
+go_goroutines 1275
+go_memstats_heap_inuse_bytes 4.2022912e+09
+process_cpu_seconds_total 427.81
+[ops:9095] go_gc_duration_seconds_sum 0.004735245
+go_gc_duration_seconds_count 21
+go_goroutines 1279
+go_memstats_heap_inuse_bytes 5.873639424e+09
+process_cpu_seconds_total 199.84
+[ops:9096] go_gc_duration_seconds_sum 0.014614228
+go_gc_duration_seconds_count 20
+go_goroutines 1273
+go_memstats_heap_inuse_bytes 5.255839744e+09
+process_cpu_seconds_total 130.57
+[ops:9099] client_conn_pool_size{addr="127.0.0.1:9201"} 4000
+client_conn_pool_size{addr="127.0.0.1:9211"} 4000
+go_gc_duration_seconds_sum 0.006954329
+go_gc_duration_seconds_count 32
+go_goroutines 669
+go_memstats_heap_inuse_bytes 6.51984896e+09
+process_cpu_seconds_total 340.15

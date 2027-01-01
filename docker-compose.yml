@@ -1,0 +1,438 @@
+# =============================================================================
+# 全栈三进程拓扑（§2.2 / §13.2）：wallet×3(raft) + matching×3(raft) + api×2(无状态)
+#                             + Kafka(KRaft) + PostgreSQL + rnacos（api 内置事件消费落库）
+# -----------------------------------------------------------------------------
+# 启动：docker compose -f deploy/docker-compose.yml up -d --build
+# 压测：docker compose -f deploy/docker-compose.yml --profile bench run loadgen
+# 拓扑：
+#   wallet1..3    —— wallet 集群 3 副本（quorum=2；peers 组网，任一宕机可恢复）
+#   matching1..3  —— BTC/ETH 引擎集群 3 副本（≥2 撮合 Worker 并行 + 副本容错 Bonus）
+#   api1/api2     —— 无状态入口（写经内部 RPC 转发轮询 failover；读经 LinearizableRead）
+#   事件发布 leader 门控（多副本仅 leader 推 Kafka 分主题；api 内置消费者投影 PG）
+# =============================================================================
+name: exchange
+
+# 默认不启用 Nacos（--profile nacos 另启 rnacos 后，再给各服务加回
+# NACOS_ADDR: rnacos:8848 即可切到配置中心/服务发现；配置链路支持零 Nacos 运行）
+# 镜像：统一预构建（8 个服务共用一份），避免 compose --build 并行重复编译：
+#   docker build -t exchange:local -f deploy/Dockerfile .
+x-exchange-image: &exchange-image exchange:local
+
+# 连接面 fd 上限：弹性客户端连接池（1~2 worker:1 conn）在万/十万并发档
+# 每地址开数百~数千连接，容器缺省 nofile 会先于 CPU 成为瓶颈
+x-nofile: &nofile
+  ulimits:
+    nofile:
+      soft: 1048576
+      hard: 1048576
+
+x-exchange-env: &exchange-env
+  EXCHANGE_SECRET: dev-secret-do-not-use-in-prod
+  EXCHANGE_ADMIN_KEY: dev-admin
+  KAFKA_BROKERS: kafka:9092
+  # 事件面外挂模式（§6.4 v2）：wallet/matching 节点不再内置 kafka 发布器
+  # （kgo 客户端/重试/broker 等待整体挪出 raft 进程），改由独立 tailer 服务
+  # 拉取 leader pending 目录发布。kafka 抖动从此只影响 tailer 进程自身
+  EXCHANGE_PUBLISH_EXTERNAL: "true"
+  # 钱包分片数（§多分片）：WALLET_SHARDS=2 即按账户哈希拆 2 个钱包 raft 集群
+  # （100/101），全栈三段（wallet 节点 / api 客户端 / tailer）同步取同一值
+  EXCHANGE_WALLET_SHARDS: ${WALLET_SHARDS:-1}
+  # 高吞吐工作负载 GC 调优：引擎稳态堆 ~100MB 级、内存余量巨大，GOGC 缺省 100
+  # 时 GC 占进程 CPU ~13%（压测 profile 实测）；400 后降到 ~5%。生产大堆机器
+  # 可再配 GOMEMLIMIT 防失控
+  GOGC: "400"
+  # 链路追踪：OTel SDK → Jaeger（OTLP/gRPC；观测故障不拖垮交易面，未起 Jaeger
+  # 时 exporter 仅后台重试）。要关链路置空该变量即可
+  EXCHANGE_OTLP_ENDPOINT: jaeger:4317
+  # 行情流订阅（§行情接入 v2）：matching 角色订阅 quote 独立进程的
+  # QuoteStream server-stream（leader 门控注入引擎）；其余角色忽略该变量
+  EXCHANGE_QUOTE_STREAM: hubquote:9301
+  # api 内置事件消费者（Kafka 分主题 → PG 投影）与 persistcheck 所用 DSN
+  PG_DSN: postgres://exchange:exchange@postgres:5432/exchange
+
+services:
+  rnacos:
+    image: qingmuhome/rnacos:latest
+    profiles: ["nacos"]
+    ports:
+      - "8848:8848"
+    environment:
+      RNACOS_CONFIG_DB_URL: sqlite://data/rnacos.db
+      RNACOS_CONFIG_HTTP_PORT: "8848"
+    volumes:
+      - rnacosdata:/io.rnacos/data
+
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,HOST://localhost:29092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      # 磁盘纪律：保留 10 分钟 + 段 2 分钟强制滚动（Kafka 只删已封闭段，
+      # 不滚段则低吞吐主题永不回收）+ 每分钟检查
+      KAFKA_LOG_RETENTION_MS: 600000 # 10 分钟（压测事件量大，历史无回放价值）
+      KAFKA_LOG_SEGMENT_MS: 120000 # 2 分钟强滚段（retention 只删封闭段）
+      KAFKA_LOG_RETENTION_CHECK_INTERVAL_MS: 60000
+    ports:
+      - "29092:29092"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: exchange
+      POSTGRES_PASSWORD: exchange
+      POSTGRES_DB: exchange
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U exchange"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # ---- wallet 集群（3 副本，quorum=2）----
+  # 运维端点（/ping /metrics /debug/pprof/）容器内 :9090（server.ops_addr 缺省），
+  # 仅供 compose 网络内抓取（Prometheus/排障），不映射宿主机端口；api 角色复用
+  # Swagger 端口（下方 8081/8082 映射）。
+  wallet1:
+    <<: *nofile
+    image: *exchange-image
+    hostname: wallet1
+    command: ["serve", "wallet",
+              "--node-id", "1",
+              "--peers", "1=wallet1:9101,2=wallet2:9102,3=wallet3:9103",
+              "--raft-addr", "wallet1:9101", "--rpc-addr", "wallet1:9201",
+              "--data", "/data", "--snapshots", "/snapshots", "--kafka", "kafka:9092"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+    volumes: [ "walletdata1:/data", "walletsnap1:/snapshots" ]
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  wallet2:
+    <<: *nofile
+    image: *exchange-image
+    hostname: wallet2
+    command: ["serve", "wallet",
+              "--node-id", "2",
+              "--peers", "1=wallet1:9101,2=wallet2:9102,3=wallet3:9103",
+              "--raft-addr", "wallet2:9102", "--rpc-addr", "wallet2:9202",
+              "--data", "/data", "--snapshots", "/snapshots", "--kafka", "kafka:9092"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+    volumes: [ "walletdata2:/data", "walletsnap2:/snapshots" ]
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  wallet3:
+    <<: *nofile
+    image: *exchange-image
+    hostname: wallet3
+    command: ["serve", "wallet",
+              "--node-id", "3",
+              "--peers", "1=wallet1:9101,2=wallet2:9102,3=wallet3:9103",
+              "--raft-addr", "wallet3:9103", "--rpc-addr", "wallet3:9203",
+              "--data", "/data", "--snapshots", "/snapshots", "--kafka", "kafka:9092"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+    volumes: [ "walletdata3:/data", "walletsnap3:/snapshots" ]
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  # ---- matching 集群（3 副本：BTC/ETH 引擎集群各 3 副本，Bonus 容错）----
+  matching1:
+    <<: *nofile
+    image: *exchange-image
+    hostname: matching1
+    command: ["serve", "matching",
+              "--node-id", "1",
+              "--peers", "1=matching1:9111,2=matching2:9112,3=matching3:9113",
+              "--raft-addr", "matching1:9111", "--rpc-addr", "matching1:9211",
+              "--data", "/data", "--snapshots", "/snapshots", "--kafka", "kafka:9092"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+    volumes: [ "matchdata1:/data", "matchsnap1:/snapshots" ]
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  matching2:
+    <<: *nofile
+    image: *exchange-image
+    hostname: matching2
+    command: ["serve", "matching",
+              "--node-id", "2",
+              "--peers", "1=matching1:9111,2=matching2:9112,3=matching3:9113",
+              "--raft-addr", "matching2:9112", "--rpc-addr", "matching2:9212",
+              "--data", "/data", "--snapshots", "/snapshots", "--kafka", "kafka:9092"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+    volumes: [ "matchdata2:/data", "matchsnap2:/snapshots" ]
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  matching3:
+    <<: *nofile
+    image: *exchange-image
+    hostname: matching3
+    command: ["serve", "matching",
+              "--node-id", "3",
+              "--peers", "1=matching1:9111,2=matching2:9112,3=matching3:9113",
+              "--raft-addr", "matching3:9113", "--rpc-addr", "matching3:9213",
+              "--data", "/data", "--snapshots", "/snapshots", "--kafka", "kafka:9092"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+    volumes: [ "matchdata3:/data", "matchsnap3:/snapshots" ]
+    depends_on:
+      kafka: { condition: service_healthy }
+
+  # ---- api 无状态入口（×2 水平扩容；注册到 Nacos exchange-api）----
+  api1:
+    <<: *nofile
+    image: *exchange-image
+    command: ["serve", "api", "--addr", ":50051",
+              "--wallet-rpc", "wallet1:9201,wallet2:9202,wallet3:9203",
+              "--matching-rpc", "matching1:9211,matching2:9212,matching3:9213",
+              "--kafka", "kafka:9092"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+    ports:
+      - "50051:50051"
+      - "8081:8081"   # Swagger/OpenAPI + 运维端点（/ping /metrics /debug/pprof/）
+    depends_on:
+      kafka: { condition: service_healthy }
+      wallet1: { condition: service_started }
+      wallet2: { condition: service_started }
+      wallet3: { condition: service_started }
+      matching1: { condition: service_started }
+      matching2: { condition: service_started }
+      matching3: { condition: service_started }
+
+  api2:
+    <<: *nofile
+    image: *exchange-image
+    command: ["serve", "api", "--addr", ":50051",
+              "--wallet-rpc", "wallet1:9201,wallet2:9202,wallet3:9203",
+              "--matching-rpc", "matching1:9211,matching2:9212,matching3:9213",
+              "--kafka", "kafka:9092"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+    ports:
+      - "50052:50051"
+      - "8082:8081"   # Swagger/OpenAPI + 运维端点（/ping /metrics /debug/pprof/）
+    depends_on:
+      kafka: { condition: service_healthy }
+      wallet1: { condition: service_started }
+      wallet2: { condition: service_started }
+      wallet3: { condition: service_started }
+      matching1: { condition: service_started }
+      matching2: { condition: service_started }
+      matching3: { condition: service_started }
+
+  # 事件消费落库由 api 进程内置（Kafka 分主题 deal/order/position/balance → PG；
+  # 多 api 实例同消费组竞争消费、分区均衡）。独立部署/数据回补仍可用镜像内
+  # persistworker 二进制（同消费组共享分区，不重复入账）：
+  #   docker compose exec api1 persistworker --kafka kafka:9092 --pg $PG_DSN
+
+  # ---- 事件面外挂采集器（§6.4 v2）：leader 事件目录 → kafka ----
+  # 进度（index）完全自持（checkpoint 文件原子落盘，挂持久卷）——SM 无
+  # 水位提案，主链路零事件面写放大；SM 目录按保留窗口丢最老封顶内存，
+  # 落后超窗由 tailer 经 min_offset 检测告警（⚠ 日志 + tailer_overrun_total）。
+  # backlog/水位指标暴露在 --ops-addr /metrics（Prometheus 抓 tailer:9090）。
+  # HA（ADR-001 P2，按簇静态切分）：.env 设 TAILER_INSTANCES=2 并起
+  # tailer-ha profile——两实例按 集群号%2 各采一半，checkpoint 文件按
+  # 实例号隔离，零协调零重复；实例宕机其簇停发（保留窗口兜底，重启续传）。
+  tailer:
+    <<: *nofile
+    image: *exchange-image
+    command: ["tailer",
+              "--wallet-rpc", "wallet1:9201,wallet2:9202,wallet3:9203",
+              "--matching-rpc", "matching1:9211,matching2:9212,matching3:9213",
+              "--wallet-cluster-id", "100",
+              "--wallet-shards", "${WALLET_SHARDS:-1}",
+              "--engine-cluster-base", "200",
+              "--symbols", "BTC-USD,ETH-USD",
+              "--poll-ms", "50",
+              "--kafka", "kafka:9092",
+              "--ops-addr", ":9090",
+              "--instance-shards", "${TAILER_INSTANCES:-1}",
+              "--instance-shard", "${TAILER_INSTANCE:-0}",
+              "--checkpoint", "/cp/tailer-checkpoints-${TAILER_INSTANCE:-0}.json"]
+    environment:
+      <<: *exchange-env
+    volumes: [ "tailercp:/cp" ]
+    depends_on:
+      kafka: { condition: service_healthy }
+      wallet1: { condition: service_started }
+      wallet2: { condition: service_started }
+      wallet3: { condition: service_started }
+      matching1: { condition: service_started }
+      matching2: { condition: service_started }
+      matching3: { condition: service_started }
+    restart: unless-stopped
+
+  # HA 第二实例（--profile tailer-ha 且 TAILER_INSTANCES=2 时启用；
+  # 固定 instance-shard 1，采奇数号簇）
+  tailer-ha2:
+    <<: *nofile
+    image: *exchange-image
+    profiles: ["tailer-ha"]
+    command: ["tailer",
+              "--wallet-rpc", "wallet1:9201,wallet2:9202,wallet3:9203",
+              "--matching-rpc", "matching1:9211,matching2:9212,matching3:9213",
+              "--wallet-cluster-id", "100",
+              "--wallet-shards", "${WALLET_SHARDS:-1}",
+              "--engine-cluster-base", "200",
+              "--symbols", "BTC-USD,ETH-USD",
+              "--poll-ms", "50",
+              "--kafka", "kafka:9092",
+              "--ops-addr", ":9090",
+              "--instance-shards", "2",
+              "--instance-shard", "1",
+              "--checkpoint", "/cp/tailer-checkpoints-1.json"]
+    environment:
+      <<: *exchange-env
+    volumes: [ "tailercp:/cp" ]
+    depends_on:
+      kafka: { condition: service_healthy }
+      wallet1: { condition: service_started }
+      wallet2: { condition: service_started }
+      wallet3: { condition: service_started }
+      matching1: { condition: service_started }
+      matching2: { condition: service_started }
+      matching3: { condition: service_started }
+    restart: unless-stopped
+
+  # ---- quote 独立行情进程（§行情接入 v2；profile quotes）----
+  # Gate WS → 本地最优报价簿 → QuoteStream gRPC server-stream（:9301）扇出；
+  # 撮合进程各自订阅（EXCHANGE_QUOTE_STREAM），leader 门控注入托管引擎集群。
+  # quote 进程不接触 raft——行情抖动/重启不影响交易面（撮合侧静默重连）。
+  # 开启前外网可达 wss://api.gateio.ws 为前提。
+  hubquote:
+    image: *exchange-image
+    profiles: ["quotes"]
+    command: ["serve", "hubquote"]
+    environment:
+      <<: *exchange-env
+      # 容器慢盘 raft 参数（镜像内 /srv/configs/exchange.docker.yml）
+      EXCHANGE_CONFIG: /srv/configs/exchange.docker.yml
+      EXCHANGE_QUOTE_LISTEN: ":9301"
+    restart: unless-stopped # WS 断线自愈（服务内置重连，restart 兜底进程崩溃）
+
+  loadgen:
+    <<: *nofile
+    image: *exchange-image
+    profiles: ["bench"]
+    entrypoint: ["/usr/local/bin/loadgen"]
+    command: ["-addr", "api1:50051", "-duration", "30s", "-concurrency", "64",
+              "-accounts", "200", "-symbols", "BTC-USD,ETH-USD", "-rate", "0",
+              "-seed", "42", "-verify",
+              "-secret", "dev-secret-do-not-use-in-prod", "-admin-key", "dev-admin"]
+    depends_on:
+      - api1
+      - api2
+
+  # 直连压测：绕过 api 进程，loadgen 内嵌 api 同款 ClientCore 直连节点内部
+  # RPC（写 follower 受理自动转发 leader + IsLeaderError 换节点重试；
+  # 读 leader 受理 NOT_LEADER 重定向）——压测对象=钱包+撮合引擎本体
+  loadgen-direct:
+    <<: *nofile
+    image: *exchange-image
+    profiles: ["bench"]
+    entrypoint: ["/usr/local/bin/loadgen"]
+    environment:
+      # 客户端 op span 上报 Jaeger（bench.place/query 与节点分段 span 组全链瀑布）
+      EXCHANGE_OTLP_ENDPOINT: jaeger:4317
+      EXCHANGE_TRACE_RATIO: "0.2"
+    command: ["-target", "direct",
+              "-wallet-rpc", "wallet1:9201,wallet2:9202,wallet3:9203",
+              "-matching-rpc", "matching1:9211,matching2:9212,matching3:9213",
+              "-wallet-cluster-id", "100", "-wallet-shards", "${WALLET_SHARDS:-1}",
+              "-duration", "30s", "-concurrency", "64",
+              "-accounts", "200", "-symbols", "BTC-USD,ETH-USD", "-rate", "0",
+              "-seed", "42", "-verify",
+              "-secret", "dev-secret-do-not-use-in-prod", "-admin-key", "dev-admin"]
+    depends_on:
+      - wallet1
+      - wallet2
+      - wallet3
+      - matching1
+      - matching2
+      - matching3
+
+  # ---- 监控面（§监控链路）：Prometheus 抓取各服务 /metrics + Grafana 面板 +
+  # Jaeger 链路（OTel OTLP/gRPC 4317；exchange 各进程经 obs.tracing 上报）----
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  grafana:
+    image: grafana/grafana:11.1.0
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: exchange   # 开发缺省，生产必改
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"   # OTLP/gRPC 4317（进程内 OTel SDK 上报）+ OTLP/HTTP 4318
+      # 内存存储（演示/验收足够；生产换 Cassandra/ES 后端）
+    ports:
+      - "16686:16686"   # Jaeger 查询 UI（宿主浏览器直查链路）
+      - "4317:4317"     # OTLP/gRPC（裸机进程集群 native-bench.ps1 也上报到这）
+
+volumes:
+  pgdata:
+  rnacosdata:
+  tailercp: {}
+  walletdata1: {}
+  walletdata2: {}
+  walletdata3: {}
+  walletsnap1: {}
+  walletsnap2: {}
+  walletsnap3: {}
+  matchdata1: {}
+  matchdata2: {}
+  matchdata3: {}
+  matchsnap1: {}
+  matchsnap2: {}
+  matchsnap3: {}

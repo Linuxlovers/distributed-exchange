@@ -1,0 +1,10 @@
+{
+  "ReceiveQueueLength": 8192,
+  "SendQueueLength": 8192,
+  "StreamConnections": 8,
+  "PerConnectionSendBufSize": 4194304,
+  "PerConnectionRecvBufSize": 4194304,
+  "IncomingProposalQueueLength": 8192,
+  "IncomingReadIndexQueueLength": 8192,
+  "TaskBatchSize": 2048
+}

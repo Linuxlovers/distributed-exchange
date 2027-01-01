@@ -1,0 +1,243 @@
+goroutine profile: total 1264
+1088 @ 0x49170a 0x41cd2e 0x41c872 0x133b2b5 0x9490ac 0x132b52c 0x499141
+# labels: {"pebble":"table-cache"}
+#	0x133b2b4	github.com/cockroachdb/pebble.(*tableCacheShard).releaseLoop.func1+0x54	/home/ubuntu/go/pkg/mod/github.com/cockroachdb/pebble@v0.0.0-20210331181633-27fc006b8bfb/table_cache.go:160
+#	0x9490ab	runtime/pprof.Do+0x8b							/usr/local/go/src/runtime/pprof/runtime.go:57
+#	0x132b52b	github.com/cockroachdb/pebble.(*tableCacheShard).releaseLoop+0x4b	/home/ubuntu/go/pkg/mod/github.com/cockroachdb/pebble@v0.0.0-20210331181633-27fc006b8bfb/table_cache.go:159
+
+48 @ 0x49170a 0x469657 0x1416828 0x1440cf7 0x114ed10 0x499141
+#	0x1416827	github.com/lni/dragonboat/v3.(*ssWorker).workerMain+0x147		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:258
+#	0x1440cf6	github.com/lni/dragonboat/v3.newSSWorker.func1+0x16			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:251
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+32 @ 0x49170a 0x469657 0x141a7f2 0x1441017 0x114ed10 0x499141
+#	0x141a7f1	github.com/lni/dragonboat/v3.(*closeWorker).workerMain+0x91		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:762
+#	0x1441016	github.com/lni/dragonboat/v3.newCloseWorker.func1+0x16			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:755
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+17 @ 0x49170a 0x4935d3 0x4935b3 0x4a5b33 0x12c6abe 0x12c6ab9 0x9490ac 0x12c9350 0x499141
+# labels: {"pebble":"wal-sync"}
+#	0x4935b2	sync.runtime_notifyListWait+0x192						/usr/local/go/src/runtime/sema.go:617
+#	0x4a5b32	sync.(*Cond).Wait+0x72								/usr/local/go/src/sync/cond.go:71
+#	0x12c6abd	github.com/cockroachdb/pebble/internal/record.(*flusherCond).Wait+0x15d		/home/ubuntu/go/pkg/mod/github.com/cockroachdb/pebble@v0.0.0-20210331181633-27fc006b8bfb/internal/record/log_writer.go:193
+#	0x12c6ab8	github.com/cockroachdb/pebble/internal/record.(*LogWriter).flushLoop+0x158	/home/ubuntu/go/pkg/mod/github.com/cockroachdb/pebble@v0.0.0-20210331181633-27fc006b8bfb/internal/record/log_writer.go:396
+#	0x9490ab	runtime/pprof.Do+0x8b								/usr/local/go/src/runtime/pprof/runtime.go:57
+#	0x12c934f	github.com/cockroachdb/pebble/internal/record.NewLogWriter.func2+0x4f		/home/ubuntu/go/pkg/mod/github.com/cockroachdb/pebble@v0.0.0-20210331181633-27fc006b8bfb/internal/record/log_writer.go:314
+
+16 @ 0x49170a 0x469657 0x134237d 0x499141
+#	0x134237c	github.com/lni/dragonboat/v3/internal/logdb/kv/pebble.(*KV).flushLoop+0xbc	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/logdb/kv/pebble/kv_pebble.go:266
+
+16 @ 0x49170a 0x469657 0x141cd85 0x144123b 0x114ed10 0x499141
+#	0x141cd84	github.com/lni/dragonboat/v3.(*engine).applyWorkerMain+0x204		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:1155
+#	0x144123a	github.com/lni/dragonboat/v3.newExecEngine.func3+0x1a			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:1056
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+16 @ 0x49170a 0x469657 0x141d6a5 0x14412f3 0x114ed10 0x499141
+#	0x141d6a4	github.com/lni/dragonboat/v3.(*engine).stepWorkerMain+0x1a4		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:1226
+#	0x14412f2	github.com/lni/dragonboat/v3.newExecEngine.func1+0x52			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:1042
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+3 @ 0x49170a 0x41cd2e 0x41c872 0x88e1ad 0x499141
+#	0x88e1ac	google.golang.org/grpc/internal/grpcsync.(*CallbackSerializer).run+0x10c	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/grpcsync/callback_serializer.go:114
+
+2 @ 0x49170a 0x469657 0x123ce45 0x499141
+#	0x123ce44	github.com/cockroachdb/pebble/vfs.(*diskHealthCheckingFile).startTicker.func1+0xc4	/home/ubuntu/go/pkg/mod/github.com/cockroachdb/pebble@v0.0.0-20210331181633-27fc006b8bfb/vfs/disk_health.go:63
+
+1 @ 0x422a89 0x493f78 0x7673b3 0x499141
+#	0x493f77	os/signal.signal_recv+0x97	/usr/local/go/src/runtime/sigqueue.go:152
+#	0x7673b2	os/signal.loop+0x12		/usr/local/go/src/os/signal/signal_unix.go:23
+
+1 @ 0x44c7b1 0x49047d 0x93efd1 0x93eca5 0x93bc09 0xdca734 0xdcb17c 0x73a6a9 0x73c28f 0x75dc0e 0x7389dc 0x499141
+#	0x93efd0	runtime/pprof.writeRuntimeProfile+0xb0	/usr/local/go/src/runtime/pprof/pprof.go:848
+#	0x93eca4	runtime/pprof.writeGoroutine+0x44	/usr/local/go/src/runtime/pprof/pprof.go:781
+#	0x93bc08	runtime/pprof.(*Profile).WriteTo+0x148	/usr/local/go/src/runtime/pprof/pprof.go:405
+#	0xdca733	net/http/pprof.handler.ServeHTTP+0x553	/usr/local/go/src/net/http/pprof/pprof.go:272
+#	0xdcb17b	net/http/pprof.Index+0xdb		/usr/local/go/src/net/http/pprof/pprof.go:391
+#	0x73a6a8	net/http.HandlerFunc.ServeHTTP+0x28	/usr/local/go/src/net/http/server.go:2362
+#	0x73c28e	net/http.(*ServeMux).ServeHTTP+0x1ce	/usr/local/go/src/net/http/server.go:2927
+#	0x75dc0d	net/http.serverHandler.ServeHTTP+0x8d	/usr/local/go/src/net/http/server.go:3440
+#	0x7389db	net/http.(*conn).serve+0x6db		/usr/local/go/src/net/http/server.go:2161
+
+1 @ 0x49170a 0x41cd2e 0x41c852 0x14145c5 0x114ed10 0x499141
+#	0x14145c4	github.com/lni/dragonboat/v3/internal/transport.(*TCP).Start.func1+0x24	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/tcp.go:464
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x41cd2e 0x41c852 0x14810f5 0x1481074 0x1488cbf 0x146ec63 0x146f530 0x147f0b8 0x147f0af 0x4570e7 0x499141
+#	0x14810f4	main.waitSignal+0xed4					/home/ubuntu/distributed-exchange/cmd/exchange/main.go:622
+#	0x1481073	main.serveNode+0xe53					/home/ubuntu/distributed-exchange/cmd/exchange/main.go:290
+#	0x1488cbe	main.newRootCmd.func1+0x71e				/home/ubuntu/distributed-exchange/cmd/exchange/main.go:120
+#	0x146ec62	github.com/spf13/cobra.(*Command).execute+0xb22		/home/ubuntu/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1019
+#	0x146f52f	github.com/spf13/cobra.(*Command).ExecuteC+0x44f	/home/ubuntu/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1148
+#	0x147f0b7	github.com/spf13/cobra.(*Command).Execute+0x17		/home/ubuntu/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1071
+#	0x147f0ae	main.main+0xe						/home/ubuntu/distributed-exchange/cmd/exchange/main.go:64
+#	0x4570e6	runtime.main+0x426					/usr/local/go/src/runtime/proc.go:302
+
+1 @ 0x49170a 0x4500d7 0x490905 0x505327 0x5063a8 0x506396 0x557c45 0x568fa5 0x4da0c3 0x140e67e 0x140e63b 0x140fa85 0x14143c8 0x114ed10 0x499141
+#	0x490904	internal/poll.runtime_pollWait+0x84						/usr/local/go/src/runtime/netpoll.go:351
+#	0x505326	internal/poll.(*pollDesc).wait+0x26						/usr/local/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x5063a7	internal/poll.(*pollDesc).waitRead+0x2a7					/usr/local/go/src/internal/poll/fd_poll_runtime.go:89
+#	0x506395	internal/poll.(*FD).Read+0x295							/usr/local/go/src/internal/poll/fd_unix.go:170
+#	0x557c44	net.(*netFD).Read+0x24								/usr/local/go/src/net/fd_posix.go:68
+#	0x568fa4	net.(*conn).Read+0x44								/usr/local/go/src/net/net.go:196
+#	0x4da0c2	io.ReadAtLeast+0x82								/usr/local/go/src/io/io.go:335
+#	0x140e67d	io.ReadFull+0x9d								/usr/local/go/src/io/io.go:354
+#	0x140e63a	github.com/lni/dragonboat/v3/internal/transport.readMagicNumber+0x5a		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/tcp.go:251
+#	0x140fa84	github.com/lni/dragonboat/v3/internal/transport.(*TCP).serveConn+0xc4		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/tcp.go:542
+#	0x14143c7	github.com/lni/dragonboat/v3/internal/transport.(*TCP).Start.func2.3+0x27	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/tcp.go:496
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f		/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x4500d7 0x490905 0x505327 0x509dbd 0x509dab 0x5598e9 0x5722bb 0x571270 0x11556c4 0x114ed10 0x499141
+#	0x490904	internal/poll.runtime_pollWait+0x84					/usr/local/go/src/runtime/netpoll.go:351
+#	0x505326	internal/poll.(*pollDesc).wait+0x26					/usr/local/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x509dbc	internal/poll.(*pollDesc).waitRead+0x27c				/usr/local/go/src/internal/poll/fd_poll_runtime.go:89
+#	0x509daa	internal/poll.(*FD).Accept+0x26a					/usr/local/go/src/internal/poll/fd_unix.go:618
+#	0x5598e8	net.(*netFD).accept+0x28						/usr/local/go/src/net/fd_unix.go:149
+#	0x5722ba	net.(*TCPListener).accept+0x1a						/usr/local/go/src/net/tcpsock_posix.go:159
+#	0x57126f	net.(*TCPListener).Accept+0x2f						/usr/local/go/src/net/tcpsock.go:387
+#	0x11556c3	github.com/lni/goutils/netutil.NewStoppableListener.func1+0x63		/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/netutil/listener.go:109
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x4500d7 0x490905 0x505327 0x509dbd 0x509dab 0x5598e9 0x5722bb 0x571270 0x73db79 0x73d711 0xe17ec5 0xe17ec6 0x499141
+#	0x490904	internal/poll.runtime_pollWait+0x84		/usr/local/go/src/runtime/netpoll.go:351
+#	0x505326	internal/poll.(*pollDesc).wait+0x26		/usr/local/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x509dbc	internal/poll.(*pollDesc).waitRead+0x27c	/usr/local/go/src/internal/poll/fd_poll_runtime.go:89
+#	0x509daa	internal/poll.(*FD).Accept+0x26a		/usr/local/go/src/internal/poll/fd_unix.go:618
+#	0x5598e8	net.(*netFD).accept+0x28			/usr/local/go/src/net/fd_unix.go:149
+#	0x5722ba	net.(*TCPListener).accept+0x1a			/usr/local/go/src/net/tcpsock_posix.go:159
+#	0x57126f	net.(*TCPListener).Accept+0x2f			/usr/local/go/src/net/tcpsock.go:387
+#	0x73db78	net/http.(*Server).Serve+0x378			/usr/local/go/src/net/http/server.go:3578
+#	0x73d710	net/http.(*Server).ListenAndServe+0x70		/usr/local/go/src/net/http/server.go:3489
+#	0xe17ec4	net/http.ListenAndServe+0x124			/usr/local/go/src/net/http/server.go:3840
+#	0xe17ec5	distributedexchange/internal/ops.Serve+0x125	/home/ubuntu/distributed-exchange/internal/ops/ops.go:49
+
+1 @ 0x49170a 0x4500d7 0x490905 0x505327 0x509dbd 0x509dab 0x5598e9 0x5722bb 0x571270 0x9ab2e3 0x499141
+#	0x490904	internal/poll.runtime_pollWait+0x84		/usr/local/go/src/runtime/netpoll.go:351
+#	0x505326	internal/poll.(*pollDesc).wait+0x26		/usr/local/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x509dbc	internal/poll.(*pollDesc).waitRead+0x27c	/usr/local/go/src/internal/poll/fd_poll_runtime.go:89
+#	0x509daa	internal/poll.(*FD).Accept+0x26a		/usr/local/go/src/internal/poll/fd_unix.go:618
+#	0x5598e8	net.(*netFD).accept+0x28			/usr/local/go/src/net/fd_unix.go:149
+#	0x5722ba	net.(*TCPListener).accept+0x1a			/usr/local/go/src/net/tcpsock_posix.go:159
+#	0x57126f	net.(*TCPListener).Accept+0x2f			/usr/local/go/src/net/tcpsock.go:387
+#	0x9ab2e2	google.golang.org/grpc.(*Server).Serve+0x462	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go:952
+
+1 @ 0x49170a 0x4500d7 0x490905 0x505327 0x50a847 0x50a830 0x56d116 0x8f7fc7 0x8f8293 0x4da0c3 0x8e8385 0x8e8353 0x8e8b87 0x91a225 0x90d586 0x499141
+#	0x490904	internal/poll.runtime_pollWait+0x84								/usr/local/go/src/runtime/netpoll.go:351
+#	0x505326	internal/poll.(*pollDesc).wait+0x26								/usr/local/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x50a846	internal/poll.(*pollDesc).waitRead+0x126							/usr/local/go/src/internal/poll/fd_poll_runtime.go:89
+#	0x50a82f	internal/poll.(*FD).RawRead+0x10f								/usr/local/go/src/internal/poll/fd_unix.go:715
+#	0x56d115	net.(*rawConn).Read+0x35									/usr/local/go/src/net/rawconn.go:44
+#	0x8f7fc6	google.golang.org/grpc/internal/transport/readyreader.(*nonBlockingReader).ReadOnReady+0xa6	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/readyreader/ready_reader.go:114
+#	0x8f8292	google.golang.org/grpc/internal/transport/readyreader.(*bufReadyReader).Read+0x172		/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/readyreader/ready_reader.go:221
+#	0x4da0c2	io.ReadAtLeast+0x82										/usr/local/go/src/io/io.go:335
+#	0x8e8384	io.ReadFull+0x64										/usr/local/go/src/io/io.go:354
+#	0x8e8352	golang.org/x/net/http2.readFrameHeader+0x32							/home/ubuntu/go/pkg/mod/golang.org/x/net@v0.63.0/http2/frame.go:250
+#	0x8e8b86	golang.org/x/net/http2.(*Framer).ReadFrameHeader+0x66						/home/ubuntu/go/pkg/mod/golang.org/x/net@v0.63.0/http2/frame.go:513
+#	0x91a224	google.golang.org/grpc/internal/transport.(*framer).readFrame+0x44				/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/http_util.go:504
+#	0x90d585	google.golang.org/grpc/internal/transport.(*http2Client).reader+0x185				/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/http2_client.go:1757
+
+1 @ 0x49170a 0x4500d7 0x490905 0x505327 0x50a847 0x50a830 0x56d116 0x8f7fc7 0x8f8293 0x4da0c3 0x8e8385 0x8e8353 0x8e8b87 0x91a225 0x912e3f 0x9ac2f3 0x9c1076 0x499141
+#	0x490904	internal/poll.runtime_pollWait+0x84								/usr/local/go/src/runtime/netpoll.go:351
+#	0x505326	internal/poll.(*pollDesc).wait+0x26								/usr/local/go/src/internal/poll/fd_poll_runtime.go:84
+#	0x50a846	internal/poll.(*pollDesc).waitRead+0x126							/usr/local/go/src/internal/poll/fd_poll_runtime.go:89
+#	0x50a82f	internal/poll.(*FD).RawRead+0x10f								/usr/local/go/src/internal/poll/fd_unix.go:715
+#	0x56d115	net.(*rawConn).Read+0x35									/usr/local/go/src/net/rawconn.go:44
+#	0x8f7fc6	google.golang.org/grpc/internal/transport/readyreader.(*nonBlockingReader).ReadOnReady+0xa6	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/readyreader/ready_reader.go:114
+#	0x8f8292	google.golang.org/grpc/internal/transport/readyreader.(*bufReadyReader).Read+0x172		/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/readyreader/ready_reader.go:221
+#	0x4da0c2	io.ReadAtLeast+0x82										/usr/local/go/src/io/io.go:335
+#	0x8e8384	io.ReadFull+0x64										/usr/local/go/src/io/io.go:354
+#	0x8e8352	golang.org/x/net/http2.readFrameHeader+0x32							/home/ubuntu/go/pkg/mod/golang.org/x/net@v0.63.0/http2/frame.go:250
+#	0x8e8b86	golang.org/x/net/http2.(*Framer).ReadFrameHeader+0x66						/home/ubuntu/go/pkg/mod/golang.org/x/net@v0.63.0/http2/frame.go:513
+#	0x91a224	google.golang.org/grpc/internal/transport.(*framer).readFrame+0x44				/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/http_util.go:504
+#	0x912e3e	google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams+0xfe			/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/http2_server.go:652
+#	0x9ac2f2	google.golang.org/grpc.(*Server).serveStreams+0x392						/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go:1090
+#	0x9c1075	google.golang.org/grpc.(*Server).handleRawConn.func1+0x55					/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/server.go:1024
+
+1 @ 0x49170a 0x469657 0x1154c9d 0x1414197 0x114ed10 0x499141
+#	0x1154c9c	github.com/lni/goutils/netutil.(*StoppableListener).Accept+0x9c		/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/netutil/listener.go:160
+#	0x1414196	github.com/lni/dragonboat/v3/internal/transport.(*TCP).Start.func2+0x56	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/tcp.go:468
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x1353c26 0x13559b7 0x114ed10 0x499141
+#	0x1353c25	github.com/lni/dragonboat/v3/internal/logdb.(*ShardedDB).compactionWorkerMain+0x65	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/logdb/sharded.go:310
+#	0x13559b6	github.com/lni/dragonboat/v3/internal/logdb.OpenShardedDB.func2+0x16			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/logdb/sharded.go:120
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f			/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x14122d7 0x1414f0b 0x1411ec5 0x14149c5 0x114ed10 0x499141
+#	0x14122d6	github.com/lni/dragonboat/v3/internal/transport.(*Transport).processMessages+0x236		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/transport.go:461
+#	0x1414f0a	github.com/lni/dragonboat/v3/internal/transport.(*Transport).connectAndProcess.func1+0x44a	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/transport.go:436
+#	0x1411ec4	github.com/lni/dragonboat/v3/internal/transport.(*Transport).connectAndProcess+0xa4		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/transport.go:437
+#	0x14149c4	github.com/lni/dragonboat/v3/internal/transport.(*Transport).send.func2+0x104			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/transport.go:394
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f				/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x1414445 0x114ed10 0x499141
+#	0x1414444	github.com/lni/dragonboat/v3/internal/transport.(*TCP).Start.func2.2+0x64	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/tcp.go:489
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f		/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x14147fd 0x114ed10 0x499141
+#	0x14147fc	github.com/lni/dragonboat/v3/internal/transport.NewTransport.func1+0xbc	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/internal/transport/transport.go:241
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x143424d 0x1441b37 0x114ed10 0x499141
+#	0x143424c	github.com/lni/dragonboat/v3.(*NodeHost).tickWorkerMain+0x14c		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/nodehost.go:1869
+#	0x1441b36	github.com/lni/dragonboat/v3.NewNodeHost.func4+0x16			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/nodehost.go:380
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x1457374 0x499141
+#	0x1457373	distributedexchange/internal/raftapp.(*proposalCoalescer).run+0x133	/home/ubuntu/distributed-exchange/internal/raftapp/coalescer.go:126
+
+1 @ 0x49170a 0x469657 0x4930e7 0x4cbb1c 0x14178a6 0x1417874 0x1440d37 0x114ed10 0x499141
+#	0x4930e6	reflect.rselect+0x386							/usr/local/go/src/runtime/select.go:616
+#	0x4cbb1b	reflect.select0+0x5db							/usr/local/go/src/reflect/value.go:3056
+#	0x14178a5	reflect.Select+0x7a5							/usr/local/go/src/reflect/value.go:2970
+#	0x1417873	github.com/lni/dragonboat/v3.(*workerPool).workerPoolMain+0x773		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:414
+#	0x1440d36	github.com/lni/dragonboat/v3.newWorkerPool.func1+0x16			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:353
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x4930e7 0x4cbb1c 0x141afb8 0x141af79 0x1441057 0x114ed10 0x499141
+#	0x4930e6	reflect.rselect+0x386							/usr/local/go/src/runtime/select.go:616
+#	0x4cbb1b	reflect.select0+0x5db							/usr/local/go/src/reflect/value.go:3056
+#	0x141afb7	reflect.Select+0x357							/usr/local/go/src/reflect/value.go:2970
+#	0x141af78	github.com/lni/dragonboat/v3.(*closeWorkerPool).workerPoolMain+0x318	/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:838
+#	0x1441056	github.com/lni/dragonboat/v3.newCloseWorkerPool.func1+0x16		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/engine.go:810
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x4930e7 0x4cbb1c 0x1434e30 0x1434deb 0x1441b77 0x114ed10 0x499141
+#	0x4930e6	reflect.rselect+0x386							/usr/local/go/src/runtime/select.go:616
+#	0x4cbb1b	reflect.select0+0x5db							/usr/local/go/src/reflect/value.go:3056
+#	0x1434e2f	reflect.Select+0x3ef							/usr/local/go/src/reflect/value.go:2970
+#	0x1434dea	github.com/lni/dragonboat/v3.(*NodeHost).nodeMonitorMain+0x3aa		/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/nodehost.go:1962
+#	0x1441b76	github.com/lni/dragonboat/v3.NewNodeHost.func3+0x16			/home/ubuntu/go/pkg/mod/gitee.com/bowen_trading/dragonboat-v3/v3@v3.3.8-p1/nodehost.go:377
+#	0x114ed0f	github.com/lni/goutils/syncutil.(*Stopper).runWorker.func1+0x10f	/home/ubuntu/go/pkg/mod/github.com/lni/goutils@v1.3.0/syncutil/stopper.go:79
+
+1 @ 0x49170a 0x469657 0x8faf8a 0x8fb738 0x91ffbb 0x499141
+#	0x8faf89	google.golang.org/grpc/internal/transport.(*controlBuffer).get+0x109	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/controlbuf.go:496
+#	0x8fb737	google.golang.org/grpc/internal/transport.(*loopyWriter).run+0x77	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/controlbuf.go:672
+#	0x91ffba	google.golang.org/grpc/internal/transport.NewHTTP2Client.func6+0xda	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/http2_client.go:492
+
+1 @ 0x49170a 0x469657 0x8faf8a 0x8fb738 0x921447 0x499141
+#	0x8faf89	google.golang.org/grpc/internal/transport.(*controlBuffer).get+0x109	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/controlbuf.go:496
+#	0x8fb737	google.golang.org/grpc/internal/transport.(*loopyWriter).run+0x77	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/controlbuf.go:672
+#	0x921446	google.golang.org/grpc/internal/transport.NewServerTransport.func3+0xe6	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/http2_server.go:350
+
+1 @ 0x49170a 0x469657 0x917088 0x499141
+#	0x917087	google.golang.org/grpc/internal/transport.(*http2Server).keepalive+0x1e7	/home/ubuntu/go/pkg/mod/google.golang.org/grpc@v1.85.0/internal/transport/http2_server.go:1230
+
+1 @ 0x49170a 0x469657 0xd935af 0xd9fbdc 0x4a7a0a 0x499141
+#	0xd935ae	go.opentelemetry.io/otel/sdk/trace.(*batchSpanProcessor).processQueue+0x10e	/home/ubuntu/go/pkg/mod/go.opentelemetry.io/otel/sdk@v1.48.0/trace/batch_span_processor.go:328
+#	0xd9fbdb	go.opentelemetry.io/otel/sdk/trace.NewBatchSpanProcessor.func2+0x1b		/home/ubuntu/go/pkg/mod/go.opentelemetry.io/otel/sdk@v1.48.0/trace/batch_span_processor.go:128
+#	0x4a7a09	sync.(*WaitGroup).Go.func1+0x49							/usr/local/go/src/sync/waitgroup.go:258
+
+1 @ 0x49170a 0x495e65 0x148452a 0x499141
+#	0x495e64	time.Sleep+0x164	/usr/local/go/src/runtime/time.go:368
+#	0x1484529	main.snapshotCron+0x69	/home/ubuntu/distributed-exchange/cmd/exchange/main.go:629
+
+1 @ 0x4e7e25 0x4e5a98 0x506314 0x5062ff 0x506241 0x557c45 0x568fa5 0x732492 0x499141
+#	0x4e7e24	syscall.Syscall+0x24				/usr/local/go/src/syscall/syscall_linux.go:74
+#	0x4e5a97	syscall.read+0x37				/usr/local/go/src/syscall/zsyscall_linux_amd64.go:736
+#	0x506313	syscall.Read+0x213				/usr/local/go/src/syscall/syscall_unix.go:183
+#	0x5062fe	internal/poll.ignoringEINTRIO+0x1fe		/usr/local/go/src/internal/poll/fd_unix.go:743
+#	0x506240	internal/poll.(*FD).Read+0x140			/usr/local/go/src/internal/poll/fd_unix.go:166
+#	0x557c44	net.(*netFD).Read+0x24				/usr/local/go/src/net/fd_posix.go:68
+#	0x568fa4	net.(*conn).Read+0x44				/usr/local/go/src/net/net.go:196
+#	0x732491	net/http.(*connReader).backgroundRead+0x31	/usr/local/go/src/net/http/server.go:742
+
